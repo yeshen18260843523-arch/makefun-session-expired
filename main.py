@@ -9,8 +9,8 @@ Falls back to ./entry.txt when /output does not exist (local runs).
 import os
 
 SENTENCE = (
-    "Your session has expired — your unsaved work has been lovingly "
-    "deleted; please log in again and rewrite the good draft from memory, worse."
+    "Your session has expired. For your security, we deleted your work, "
+    "forgot your password, and will now ask if you're a robot."
 )
 
 
@@ -31,6 +31,11 @@ def validate(sentence: str) -> None:
     # Guard the on-disk form too: the file must round-trip as clean UTF-8.
     if sentence.encode("utf-8").decode("utf-8") != sentence:
         raise ValueError("entry must be valid UTF-8")
+    # Entry-specific guards: keep the setup and the punchline intact.
+    if not sentence.startswith("Your session has expired"):
+        raise ValueError("entry must start with 'Your session has expired'")
+    if "robot" not in sentence:
+        raise ValueError("entry must keep the 'robot' punchline")
 
 
 def main() -> None:
