@@ -9,8 +9,8 @@ Falls back to ./entry.txt when /output does not exist (local runs).
 import os
 
 SENTENCE = (
-    "Your session has expired. For your security, we deleted your work, "
-    "forgot your password, and will now ask if you're a robot."
+    "Your session has expired — please re-enter the password you just entered, "
+    "solve the captcha you just solved, and retype the essay you just wrote."
 )
 
 
@@ -34,8 +34,10 @@ def validate(sentence: str) -> None:
     # Entry-specific guards: keep the setup and the punchline intact.
     if not sentence.startswith("Your session has expired"):
         raise ValueError("entry must start with 'Your session has expired'")
-    if "robot" not in sentence:
-        raise ValueError("entry must keep the 'robot' punchline")
+    if "captcha" not in sentence:
+        raise ValueError("entry must keep the 'captcha' beat")
+    if "retype the essay" not in sentence:
+        raise ValueError("entry must keep the 'retype the essay' punchline")
 
 
 def main() -> None:
